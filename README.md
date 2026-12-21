@@ -20,7 +20,7 @@ pnpm dlx skills add H-ymt/skills --skill product-mode customer-discovery value-p
 
 Codex では [`$product-mode`](skills/product-mode/SKILL.md) に「会員名簿アプリを考えている。何から決める？」のように相談できます。必要なスキルを選んで読み、話が進むと別のスキルも使います。
 
-目的が明確なら以下を単独でも使えます。自然文での自動選択はエージェントによって異なります。
+Codex では入口の `$product-mode` は明示したときだけ起動します。以下の5つは自然文でも単独で使えます。自然文での自動選択はエージェントによって異なります。
 
 | 相談例 | Codex での指定 |
 | --- | --- |
