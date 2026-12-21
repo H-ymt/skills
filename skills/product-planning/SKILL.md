@@ -1,6 +1,6 @@
 ---
-name: product-mode
-description: product-mode を明示して始めた企画相談で、話題に応じて専門スキルを切り替える。
+name: product-planning
+description: product-planning を明示して始めた企画相談で、話題に応じて専門スキルを切り替える。
 ---
 
 # 企画の壁打ち

@@ -15,12 +15,12 @@ npx skills add H-ymt/skills
 まとめて使う場合は次の6つを同じ階層にインストールします。
 
 ```sh
-pnpm dlx skills add H-ymt/skills --skill product-mode customer-discovery value-proposition product-scope customer-journey hypothesis-validation
+pnpm dlx skills add H-ymt/skills --skill product-planning customer-discovery value-proposition product-scope customer-journey hypothesis-validation
 ```
 
-Codex では [`$product-mode`](skills/product-mode/SKILL.md) に「会員名簿アプリを考えている。何から決める？」のように相談できます。必要なスキルを選んで読み、話が進むと別のスキルも使います。
+Codex では [`$product-planning`](skills/product-planning/SKILL.md) に「会員名簿アプリを考えている。何から決める？」のように相談できます。必要なスキルを選んで読み、話が進むと別のスキルも使います。
 
-Codex では入口の `$product-mode` は明示したときだけ起動します。以下の5つは自然文でも単独で使えます。自然文での自動選択はエージェントによって異なります。
+Codex では入口の `$product-planning` は明示したときだけ起動します。以下の5つは自然文でも単独で使えます。自然文での自動選択はエージェントによって異なります。
 
 | 相談例 | Codex での指定 |
 | --- | --- |
