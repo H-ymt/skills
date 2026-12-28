@@ -18,6 +18,8 @@ Lighthouse CI でサイトのパフォーマンスを定量計測し、before/af
 6. レポート作成        →  references/report-template.md をベースに作成
 ```
 
+`<skill-dir>` は、この SKILL.md があるディレクトリの絶対パスに置き換える。
+
 ## 1. プロジェクト初期化
 
 ```bash
@@ -62,6 +64,8 @@ npm run lhci:desktop  # desktop のみ
 
 ## 3. 結果抽出
 
+`extract_scores.js` は、manifest.json から各 URL の全 run の JSON レポートを読み、**中央値**を算出する。
+
 ```bash
 # 単体表示
 node <skill-dir>/scripts/extract_scores.js ./lhci/before/mobile
@@ -73,11 +77,12 @@ node <skill-dir>/scripts/extract_scores.js ./lhci/after/mobile --compare ./lhci/
 出力: Markdown テーブル（Performance / Accessibility / Best Practices / SEO / FCP / LCP / CLS / TBT / SI）。
 比較モードでは差分と改善率も出力。
 
-**仕組み**: manifest.json から各 URL の全 run の JSON レポートを読み、中央値を算出。
-
 ## 4. レポート作成
 
-[`references/report-template.md`](references/report-template.md) をベースに、`extract_scores.js` の出力を貼り付けて完成させる。
+`<project-dir>/docs/` にレポートがあるかどうかで分ける。
+
+- **無い場合**: [`<skill-dir>/references/report-template.md`](references/report-template.md) を `docs/` にコピーし、`extract_scores.js` の出力を貼り付ける。`init_project.sh` はテンプレートをコピーしない。
+- **ある場合**: 上書きせず、既存のレポートに After の計測結果と「Before vs After 比較」を追記し、所見を更新する。Before の計測結果は残す。
 
 所見セクションでは以下を分析:
 - Performance が低い場合 → LCP の主因（画像、フォント、サーバー応答）を特定
