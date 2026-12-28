@@ -1,6 +1,6 @@
 # 公開画面の見た目
 
-公開画面で色、書体、和文の組み方、余白、画面幅、ホバーを触るときだけ読む。管理画面では読まない。
+公開画面で色、書体、和文の組み方、縦書き、余白、画面幅、ホバーを触るときだけ読む。管理画面では読まない。
 
 ## トークンにする値
 
@@ -100,6 +100,62 @@ Figma の端数 px、フレームの高さ、0 の最小高さは変数にしな
 区切りの記号や全角空白は原稿どおりにし、サイト全体で揃える。施設名や肩書の全角空白は消さない。ページタイトルの区切りはサイト全体で1つにする。実例は全角の縦棒 `｜` である。
 
 包みの制約（親の幅、引用のまとまり）は [components.md](components.md) のマークアップに従う。
+
+## 縦書き
+
+`writing-mode: vertical-rl` は、縦に組む文字の要素だけに付ける。カードの上のタグやバッジのように、位置と大きさを決める箱には付けない。`writing-mode` は子に継承され、付けた箱の幅、高さ、余白の軸まで回るので、箱がデザインの位置と寸法からずれる。外の箱は横書きのまま位置と寸法を決め、その中の文字の要素を縦書きにする。
+
+```css
+/* 悪い：配置の箱ごと縦書きにする。padding-inline が上下の余白になる */
+.badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  writing-mode: vertical-rl;
+  padding-inline: 6px;
+}
+/* 良い：箱は横書きのまま、文字だけ縦書きにする */
+.badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 12px 6px;
+}
+.badge-label {
+  writing-mode: vertical-rl;
+}
+```
+
+縦書きの中では、論理プロパティの軸が90度回る。`inline-size`、`padding-inline`、`margin-inline` は縦（上から下）、`block-size`、`padding-block`、`margin-block` は横（右から左）である。縦書きの中で書く値は、この前提で書く。Tailwind CSS v4 の `px-*` と `py-*` も `padding-inline` と `padding-block` なので、同じく回る。
+
+縦書きの見出しの脇に引く縦線は、長さを `inline-size`、太さを `block-size` で書く。横書きの感覚で `inline-size: 1px` と書くと、縦線が横線になる。線を縦書きの外に置けるときは、外に置いて横書きの軸で書く。
+
+```css
+/* 縦書きの中に置く、長さ 40px、太さ 1px の縦線 */
+.vertical-heading::after {
+  content: "";
+  display: block;
+  inline-size: 40px;
+  block-size: 1px;
+  background: currentColor;
+}
+```
+
+縦書きで複数の行を右から左へ並べるときは、ブロックの子を並べるだけでよく、flex は要らない。flex にするなら `flex-direction: column` にする。縦書きでは `row` が縦（字の進む向き）、`column` が右から左（行の並ぶ向き）になる。行頭の字下げは上端からなので、`padding-inline-start` で下げる。
+
+```css
+.vertical-copy {
+  writing-mode: vertical-rl;
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+}
+.vertical-copy > .indent {
+  padding-inline-start: 2em;
+}
+```
+
+縦書きの領域の線、区切り線、タグは、「仕上げの確認」で向きと縦横比を実測する（[verification.md](verification.md)）。
 
 ## 余白とサイズ
 
